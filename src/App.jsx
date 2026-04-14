@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import { MainPage } from "./components/MainPage/MainPage";
 import { TodoPage } from "./components/TodoPage/TodoPage";
 import { useState, useEffect } from "react";
+import { Page404 } from "./Page404/Page404";
 
 function App() {
   const [todos, setTodos] = useState([]);
@@ -132,6 +133,7 @@ function App() {
           path="/result-react-routing-task1/task"
           element={<TodoPage />}
         ></Route>
+        <Route path="*" element={<Page404 />}></Route>
       </Routes>
     </>
   );
