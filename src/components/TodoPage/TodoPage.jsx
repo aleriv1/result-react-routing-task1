@@ -1,6 +1,47 @@
+import { useParams, useNavigate } from "react-router-dom";
 import styles from "./TodoPage.module.scss";
+import { useState, useEffect } from "react";
 
-export function TodoPage() {
+export function TodoPage({ todos, editTodo, deleteTodo, changeTodoLabel }) {
+  const { id } = useParams();
+  const todo = todos.find((todo) => {
+    return String(todo.id) === id;
+  });
+
+  const navigate = useNavigate();
+
+  const { editing, todoLabel } = todo;
+
+  const [todoLabelInput, setTodoLabelInput] = useState(todoLabel);
+
+  useEffect(() => {
+    setTodoLabelInput(todoLabel);
+  }, [todoLabel]);
+
+  const onSubmit = (e) => {
+    e.preventDefault();
+    const trimmedValue = todoLabelInput.trim();
+
+    if (!trimmedValue) {
+      return;
+    }
+
+    changeTodoLabel(id, trimmedValue);
+  };
+
+  const onTodoLabelChange = (e) => {
+    setTodoLabelInput(e.target.value);
+  };
+
+  const toggleEditing = () => {
+    editTodo(id, !editing);
+  };
+
+  const onDeleteTodo = () => {
+    deleteTodo(id);
+    navigate("/result-react-routing-task1");
+  };
+
   return (
     <>
       <h2>task</h2>
@@ -18,7 +59,8 @@ export function TodoPage() {
             </button>
             <button
               className={styles.icon}
-              onClick={() => deleteTodo(id)}
+              // onClick={() => deleteTodo(id)}
+              onClick={onDeleteTodo}
               type="button"
             >
               Удалить
@@ -48,6 +90,7 @@ export function TodoPage() {
           </div>
         </form>
       )}
+      <button onClick={() => navigate(-1)}>Назад</button>
     </>
   );
 }

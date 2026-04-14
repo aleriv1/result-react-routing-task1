@@ -130,8 +130,15 @@ function App() {
           }
         ></Route>
         <Route
-          path="/result-react-routing-task1/task"
-          element={<TodoPage />}
+          path="/result-react-routing-task1/task/:id"
+          element={
+            <TodoPage
+              todos={todos}
+              editTodo={editTodo}
+              deleteTodo={deleteTodo}
+              changeTodoLabel={changeTodoLabel}
+            />
+          }
         ></Route>
         <Route path="*" element={<Page404 />}></Route>
       </Routes>

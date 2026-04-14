@@ -1,13 +1,6 @@
 {
   "todos": [
     {
-      "userId": 1,
-      "id": 3,
-      "todoLabel": "123",
-      "editing": false,
-      "completed": false
-    },
-    {
       "id": 1775571969564,
       "userId": 1,
       "todoLabel": "AlenaErmakova",
@@ -27,8 +20,8 @@
       "completed": false
     },
     {
-      "id": 1776183615626,
-      "todoLabel": "f",
+      "id": 1776192247040,
+      "todoLabel": "asdf",
       "editing": false,
       "completed": false
     }

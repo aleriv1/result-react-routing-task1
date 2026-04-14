@@ -8,6 +8,13 @@
   flex-direction: column;
   gap: 12px;
   box-shadow: 0 10px 35px rgba(35, 39, 47, 0.08);
+  overflow: hidden;
+}
+
+p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .todoLabel {
@@ -22,6 +29,7 @@
     line-height: 1.4;
     font-weight: 500;
     color: #3b3f4c;
+    padding-right: 10px;
   }
 }
 
@@ -37,7 +45,9 @@
   font-weight: 600;
   font-size: 14px;
   cursor: pointer;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
   background: #f0f2f8;
   color: #4a4f63;
 
@@ -66,7 +76,9 @@
   border-radius: 12px;
   padding: 12px 16px;
   font-size: 16px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 
   &:focus {
     border-color: #5c6cff;
@@ -88,7 +100,9 @@
   font-weight: 600;
   font-size: 15px;
   cursor: pointer;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
 }
 
 .save {
