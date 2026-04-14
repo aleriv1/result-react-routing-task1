@@ -93,14 +93,14 @@ function App() {
   };
 
   const deleteTodo = (id) => {
-    fetch(`http://localhost:3002/todos/${id}`, {
+    return fetch(`http://localhost:3002/todos/${id}`, {
       method: "DELETE",
     })
       .then((response) => response.json())
       .then(() => {
         setTodos((prevTodos) => {
           return prevTodos.filter((todo) => {
-            return todo.id !== id;
+            return String(todo.id) !== String(id);
           });
         });
       });

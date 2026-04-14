@@ -10,14 +10,19 @@ export function TodoPage({ todos, editTodo, deleteTodo, changeTodoLabel }) {
 
   const navigate = useNavigate();
 
-  const { editing, todoLabel } = todo;
-
-  const [todoLabelInput, setTodoLabelInput] = useState(todoLabel);
+  const [loading, setLoading] = useState(true);
+  const [todoLabelInput, setTodoLabelInput] = useState("");
+  const [editing, setEditing] = useState(false);
 
   useEffect(() => {
-    setTodoLabelInput(todoLabel);
-  }, [todoLabel]);
-
+    if (todo) {
+      setTodoLabelInput(todo.todoLabel);
+      setEditing(todo.editing);
+      setLoading(false);
+    } else if (todos.length > 0) {
+      navigate("/result-react-routing-task1");
+    }
+  }, [todo, todos.length]);
   const onSubmit = (e) => {
     e.preventDefault();
     const trimmedValue = todoLabelInput.trim();
@@ -33,64 +38,76 @@ export function TodoPage({ todos, editTodo, deleteTodo, changeTodoLabel }) {
     setTodoLabelInput(e.target.value);
   };
 
-  const toggleEditing = () => {
+  const onToggleEditing = () => {
     editTodo(id, !editing);
+    setEditing(!editing);
   };
 
   const onDeleteTodo = () => {
-    deleteTodo(id);
-    navigate("/result-react-routing-task1");
+    deleteTodo(id).then(() => {
+      navigate("/result-react-routing-task1");
+    });
   };
+  if (loading) {
+    return <div className={styles.loader}></div>;
+  }
+
+  if (!todo) {
+    return <div className={styles.error}>Задача не найдена</div>;
+  }
 
   return (
-    <>
-      <h2>task</h2>
+    <div className={styles.container}>
+      <div className={styles.card}>
+        <h2 className={styles.header}>Задача</h2>
 
-      {!editing ? (
-        <div className={styles.todoLabel}>
-          <p>{todoLabel}</p>
-          <div className={styles.actions}>
-            <button
-              className={`${styles.icon} ${styles["icon-edit"]}`}
-              onClick={toggleEditing}
-              type="button"
-            >
-              Редактировать
-            </button>
-            <button
-              className={styles.icon}
-              // onClick={() => deleteTodo(id)}
-              onClick={onDeleteTodo}
-              type="button"
-            >
-              Удалить
-            </button>
+        {!editing ? (
+          <div className={styles.todoLabel}>
+            <p className={styles.todoText}>{todoLabelInput}</p>
+            <div className={styles.actions}>
+              <button
+                className={`${styles.icon} ${styles["icon-edit"]}`}
+                onClick={onToggleEditing}
+                type="button"
+              >
+                Редактировать
+              </button>
+              <button
+                className={`${styles.icon} ${styles.delete}`}
+                onClick={onDeleteTodo}
+                type="button"
+              >
+                Удалить
+              </button>
+            </div>
           </div>
-        </div>
-      ) : (
-        <form className={styles.todoEdit} onSubmit={onSubmit}>
-          <input
-            type="text"
-            value={todoLabelInput}
-            onChange={onTodoLabelChange}
-            className={styles.editInput}
-            autoFocus
-          />
-          <div className={styles.editActions}>
-            <button className={styles.save} type="submit">
-              Сохранить
-            </button>
-            <button
-              className={styles.cancel}
-              type="button"
-              onClick={toggleEditing}
-            >
-              Отменить
-            </button>
-          </div>
-        </form>
-      )}
-      <button onClick={() => navigate(-1)}>Назад</button>
-    </>
+        ) : (
+          <form className={styles.todoEdit} onSubmit={onSubmit}>
+            <input
+              type="text"
+              value={todoLabelInput}
+              onChange={onTodoLabelChange}
+              className={styles.editInput}
+              autoFocus
+            />
+            <div className={styles.editActions}>
+              <button className={styles.save} type="submit">
+                Сохранить
+              </button>
+              <button
+                className={styles.cancel}
+                type="button"
+                onClick={onToggleEditing}
+              >
+                Отменить
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+      <button className={styles.backButton} onClick={() => navigate(-1)}>
+        Назад
+      </button>
+    </div>
   );
 }
